@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Loan Application Form</title>
+    <style>
+        body {
+            background-color:lavenderblush;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkolivegreen;
+        }
+
+        form {
+            background-color: white;
+            width: 450px;
+            padding: 20px;
+            margin: auto;
+            border: 2px solid darkblue;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+
+    </style>
+
+</head>
+<body>
+    <h1>ABC Finance Bank</h1>
+    <form>
+
+        <h2>Loan Application Form</h2>
+        <label>Full Name:</label><br>
+        <input type="text" placeholder="Enter your full name">
+        <br><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="date">
+        <br><br>
+
+        <label>Gender:</label><br>
+        <select>
+            <option>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <br><br>
+
+        <label>Mobile Number:</label><br>
+        <input type="tel" placeholder="Enter mobile number">
+        <br><br>
+
+        <label>Email:</label><br>
+        <input type="email" placeholder="Enter email address">
+        <br><br>
+
+        <label>Address:</label><br>
+        <textarea rows="3" placeholder="Enter your address"></textarea>
+        <br><br>
+
+        <label>Loan Type:</label><br>
+        <select>
+            <option>Select Loan Type</option>
+            <option>Personal Loan</option>
+            <option>Home Loan</option>
+            <option>Education Loan</option>
+            <option>Business Loan</option>
+            <option>Vehicle Loan</option>
+        </select>
+        <br><br>
+
+        <label>Loan Amount:</label><br>
+        <input type="number" placeholder="Enter loan amount">
+        <br><br>
+
+        <label>Loan Duration:</label><br>
+        <select>
+            <option>Select Duration</option>
+            <option>1 Year</option>
+            <option>3 Years</option>
+            <option>5 Years</option>
+            <option>10 Years</option>
+        </select>
+        <br><br>
+
+        <label>Monthly Income:</label><br>
+        <input type="number" placeholder="Enter monthly income">
+        <br><br>
+
+        <label>Occupation:</label><br>
+        <input type="text" placeholder="Enter your occupation">
+        <br><br>
+
+        <label>Purpose of Loan:</label><br>
+        <textarea rows="3" placeholder="Enter loan purpose"></textarea>
+        <br><br>
+
+        <input type="checkbox">
+        I agree to the terms and conditions.
+
+        <br><br>
+
+        <button type="submit">Apply Now</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+</body>
+</html>

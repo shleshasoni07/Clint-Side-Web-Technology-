@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Admission Form</title>
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        form {
+            background-color: white;
+            width: 400px;
+            padding: 20px;
+            margin: auto;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Patient Admission Form</h1>
+    <form>
+
+        <label>Patient Name:</label><br>
+        <input type="text" placeholder="Enter your name">
+        <br><br>
+
+        <label>Age:</label><br>
+        <input type="number" placeholder="Enter age">
+        <br><br>
+
+        <label>Gender:</label><br>
+        <select>
+            <option>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+        <br><br>
+
+        <label>Mobile Number:</label><br>
+        <input type="tel" placeholder="Enter mobile number">
+        <br><br>
+
+        <label>Address:</label><br>
+        <textarea placeholder="Enter address"></textarea>
+        <br><br>
+
+        <label>Admission Date:</label><br>
+        <input type="date">
+        <br><br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+</body>
+</html>

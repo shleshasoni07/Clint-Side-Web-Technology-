@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f7fa;
+        }
+
+        h2 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th {
+            background-color: lightblue;
+            color: black;
+            padding: 12px;
+            border: 1px solid black;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid black;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eaf3f8;
+        }
+
+        .course {
+            background-color: #d6eaf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Information</h2>
+
+    <table>
+
+        <tr>
+            <th colspan="5">MCA Student Details</th>
+        </tr>
+
+        <tr>
+            <th>Roll No.</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Division</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Aarav Sharma</td>
+            <td rowspan="4" class="course">MCA</td>
+            <td>II</td>
+            <td>A</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Ananya Patil</td>
+            <td>II</td>
+            <td>A</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>Rohan Mehta</td>
+            <td>II</td>
+            <td>B</td>
+        </tr>
+
+        <tr>
+            <td>104</td>
+            <td>Sneha Joshi</td>
+            <td>II</td>
+            <td>B</td>
+        </tr>
+
+    </table>
+
+</body>
+</html>
