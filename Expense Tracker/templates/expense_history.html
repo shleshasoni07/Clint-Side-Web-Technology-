@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Expense History | Expense Tracker</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #1f2937;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 85%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .report-date {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        /* FILTER BUTTONS */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filters a {
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+            background: #e5e7eb;
+            color: black;
+            font-weight: 500;
+        }
+
+        .filters .active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* BUTTON */
+        .print-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        /* PRINT STYLING */
+        @media print {
+
+            .nav,
+            .filters,
+            .print-btn,
+            .back {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            th {
+                background: black;
+                color: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="nav">
+        <h2>Expense Tracker</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/add-expense">Add Expense</a>
+            <a href="/add-income">Add Income</a>
+            <a href="/income-history">Income History</a>
+            <a href="/expense-history">Expense History</a>
+            <a href="/expense-stats">Expense Chart</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Expense Report</h2>
+
+        <!-- FILTER OPTIONS -->
+        <div class="filters">
+            <a href="/expense-history" class="{{ 'active' if filter_type=='' }}">All</a>
+
+            <a href="/expense-history?filter=day" class="{{ 'active' if filter_type=='day' }}">Today</a>
+
+            <a href="/expense-history?filter=week" class="{{ 'active' if filter_type=='week' }}">This Week</a>
+
+            <a href="/expense-history?filter=month" class="{{ 'active' if filter_type=='month' }}">This Month</a>
+
+            <a href="/expense-history?filter=year" class="{{ 'active' if filter_type=='year' }}">This Year</a>
+        </div>
+
+        <!-- EXPENSE TABLE -->
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Note</th>
+            </tr>
+
+            {% for e in expenses %}
+            <tr>
+                <td>{{ e.expense_date }}</td>
+                <td>{{ e.category }}</td>
+                <td>₹ {{ e.amount }}</td>
+                <td>
+                    {% if e.payment_mode == 'cash' %}
+                    Cash
+                    {% else %}
+                    UPI
+                    {% endif %}
+                </td>
+                <td>{{ e.note }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <button class="print-btn" onclick="window.print()">
+            Print / Download PDF
+        </button>
+
+        <a href="/dashboard" class="back">← Back to Dashboard</a>
+    </div>
+
+</body>
+
+</html>

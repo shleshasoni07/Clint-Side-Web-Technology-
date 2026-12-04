@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Chart | Expense Tracker</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #1f2937;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 85%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* FILTER BUTTONS (same as history) */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filters button {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            background: #e5e7eb;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #d1d5db;
+        }
+
+        .filters .active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* PIE */
+        .pie {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            margin: 25px auto;
+            background: #e5e7eb;
+        }
+
+        /* LEGEND */
+        .legend {
+            margin-top: 15px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .legend div {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .box {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <h2>Expense Tracker</h2>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-expense">Add Expense</a>
+        <a href="/add-income">Add Income</a>
+        <a href="/income-history">Income History</a>
+        <a href="/expense-history">Expense History</a>
+        <a href="/expense-stats">Expense Chart</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Expense Pie Chart</h2>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <button class="active" onclick="loadPie('all', this)">All</button>
+        <button onclick="loadPie('today', this)">Today</button>
+        <button onclick="loadPie('week', this)">This Week</button>
+        <button onclick="loadPie('month', this)">This Month</button>
+        <button onclick="loadPie('year', this)">This Year</button>
+    </div>
+
+    <div class="pie"></div>
+    <div class="legend"></div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+
+<script>
+function loadPie(filter, btn) {
+
+    // active button highlight
+    document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    fetch(`/api/expense-pie?filter=${filter}`)
+        .then(res => res.json())
+        .then(data => {
+
+            const pie = document.querySelector(".pie");
+            const legend = document.querySelector(".legend");
+
+            if (data.length === 0) {
+                pie.style.background = "#e5e7eb";
+                legend.innerHTML = "<p>No expenses found</p>";
+                return;
+            }
+
+            let total = data.reduce((sum, d) => sum + Number(d.total), 0);
+            let current = 0;
+            let gradient = "";
+            let legendHTML = "";
+
+            const colors = ["#2563eb","#16a34a","#dc2626","#f59e0b","#9333ea","#0d9488"];
+
+            data.forEach((d, i) => {
+                let percent = ((d.total / total) * 100).toFixed(1);
+                let start = current;
+                let end = current + Number(percent);
+
+                gradient += `${colors[i % colors.length]} ${start}% ${end}%,`;
+
+                legendHTML += `
+                    <div>
+                        <span class="box" style="background:${colors[i % colors.length]}"></span>
+                        <strong>${d.category}</strong> – ₹${d.total} (${percent}%)
+                    </div>
+                `;
+
+                current = end;
+            });
+
+            pie.style.background = `conic-gradient(${gradient.slice(0,-1)})`;
+            legend.innerHTML = legendHTML;
+        });
+}
+
+// default load
+loadPie('all', document.querySelector(".filters button"));
+</script>
+
+</body>
+</html>

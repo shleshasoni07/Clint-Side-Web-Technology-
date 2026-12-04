@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Income | Expense Tracker</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #1f2937;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        /* FORM BOX */
+        .box {
+            width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        input {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #16a34a;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        button:hover {
+            background: #15803d;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <h2>Expense Tracker</h2>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-expense">Add Expense</a>
+        <a href="/add-income">Add Income</a>
+        <a href="/income-history">Income History</a>
+        <a href="/expense-history">Expense History</a>
+        <a href="/expense-stats">Expense Chart</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="box">
+    <h2>Add Income</h2>
+
+    <form method="POST">
+        <input type="number" step="0.01" name="amount"
+               placeholder="Income Amount" required>
+
+        <input type="text" name="source"
+               placeholder="Source (Salary, Freelance, Business)" required>
+
+        <input type="date" name="date" required>
+
+        <input type="text" name="note"
+               placeholder="Note (optional)">
+
+        <button type="submit">Save Income</button>
+    </form>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>
